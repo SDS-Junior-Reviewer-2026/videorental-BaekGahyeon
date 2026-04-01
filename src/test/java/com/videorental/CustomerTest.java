@@ -20,12 +20,22 @@ public class CustomerTest {
                 "You earned 0 frequent renter pointers", customer.statement());
     }
 
-    private static Rental createRentalFor(int daysRented,int priceCode) {
-        Movie movie = new Movie(TITLE, priceCode);
-        Rental rental = new Rental(movie, daysRented);
-        return rental;
+    private Rental createRentalFor(int daysRented,int priceCode) {
+        Movie movie = getMovie(priceCode);
+        return new Rental(movie, daysRented);
     }
-
+    private Movie getMovie(int priceCode) {
+        switch (priceCode) {
+            case Movie.REGULAR:
+                return new RegularMovie(TITLE);
+            case Movie.NEW_RELEASE:
+                return new NewReleaseMovie(TITLE);
+            case Movie.CHILDRENS:
+                return new ChildrenMovie(TITLE);
+            default:
+                return null;
+        }
+    }
     @Test
     void statementForRegularMovieRentalForLessThan3Days(){
 
@@ -126,10 +136,7 @@ public class CustomerTest {
 
     @Test
     void movieSetPriceCode(){
-
-
-
-        Movie movie = new Movie(TITLE,Movie.NEW_RELEASE);
+        Movie movie = getMovie(Movie.NEW_RELEASE);
         Rental rental = new Rental(movie, 2);
         customer.addRental(rental);
 
