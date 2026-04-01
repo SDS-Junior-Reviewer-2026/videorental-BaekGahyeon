@@ -1,6 +1,6 @@
 package com.videorental;
 
-public class Movie {
+public abstract class Movie {
 	public static final int CHILDRENS = 2;
 	public static final int REGULAR = 0;
 	public static final int NEW_RELEASE = 1;
@@ -13,6 +13,10 @@ public class Movie {
 		this.priceCode = priceCode;
 	}
 
+
+	abstract double getChargeFor(int daysRented);
+
+	abstract int getFrequentRenterPointsFor(int daysRented);
 	public int getPriceCode() {
 		return priceCode;
 	}
